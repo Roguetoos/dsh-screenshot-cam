@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Screenshot Camera",
+    "description": "The composer screenshot button enters screenshot mode and opens a floating camera widget that can be dragged anywhere on the desktop and stays after each snip. Clicking it hides DSH, opens the native Windows snipping overlay and inserts the PNG into the current workspace composer; hovering the widget for ~2s reveals a red Stop button that closes it."
+  }
+}

@@ -1,0 +1,6 @@
+# dsh-screenshot-cam - bundle patch layer.
+# Inserts the one row this bundle owns; the package name must match package.json.
+- insert:
+    - id: dsh-screenshot-cam
+      name: 'dsh-screenshot-cam'
+      config: {}

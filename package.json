@@ -1,0 +1,65 @@
+{
+  "name": "dsh-screenshot-cam",
+  "version": "0.3.0",
+  "private": true,
+  "type": "module",
+  "description": "DSH screenshot plugin: composer trigger enters screenshot mode and opens a native always-on-top camera widget that can be dragged anywhere on the desktop and stays after each snip. Clicking the camera hides DSH, opens the Windows snipping overlay and attaches the PNG to the originating composer; hovering the widget ~2s reveals a red Stop button that closes it. Cached under the DSH home; trimmed once it exceeds 100 images.",
+  "license": "MIT",
+  "author": "Roguetoos",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Roguetoos/dsh-screenshot-cam.git"
+  },
+  "homepage": "https://github.com/Roguetoos/dsh-screenshot-cam#readme",
+  "bugs": {
+    "url": "https://github.com/Roguetoos/dsh-screenshot-cam/issues"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "screenshot",
+    "snip",
+    "windows",
+    "composer"
+  ],
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "lib",
+    "scripts",
+    "tests",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20",
+    "dsh": ">=0.2.2-rc.5"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ]
+    }
+  },
+  "scripts": {
+    "test": "node --test tests/cache.test.mjs tests/ps-syntax.test.mjs",
+    "check": "node --check index.js && node --check client.js && node --check lib/cache.js"
+  }
+}
